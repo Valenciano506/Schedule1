@@ -10,11 +10,14 @@ public class PlayerController : MonoBehaviour
 
     private Animator animator;
 
-    PlayerActions playerActions;
+    private Rigidbody2D rb;
+
+    InputSystemActions playerActions;
 
     private void Awake()
     {
-        playerActions = new PlayerActions();
+        playerActions = new InputSystemActions();
+        rb = GetComponent<Rigidbody2D>();
     }
     private void OnEnable()
     {
@@ -37,7 +40,12 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        bool jumpButtonPressed = playerActions.Player.Jump.ReadValue<bool>();
+        bool jumpButtonPressed = playerActions.Player.Jump.IsPressed();
         Debug.Log("Pressed = " + jumpButtonPressed);
+
+        if (jumpButtonPressed)
+        {
+            rb.linearVelocityY = 20;
+        }
     }
 }
